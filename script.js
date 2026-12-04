@@ -1,0 +1,57 @@
+/*
+  KISISEL BILGILERINIZI BU DOSYADAN DUZENLEYIN.
+  WhatsApp numarasi ulke koduyla, + veya bosluk olmadan yazilmalidir.
+*/
+const profile = {
+  name: "Ad Soyad",
+  initials: "AD",
+  title: "IT Specialist",
+  description: "Teknoloji · Bilgi Güvenliği · Dijital Çözümler",
+  whatsapp: "905516516161",
+  linkedin: "", // LinkedIn profil adresinizi buraya yazin.
+  email: "",    // E-posta adresinizi buraya yazin.
+  phone: ""     // Telefon numaranizi buraya yazin.
+};
+
+document.title = `${profile.name} | Dijital Kartvizit`;
+document.getElementById("personName").textContent = profile.name;
+document.getElementById("initials").textContent = profile.initials;
+document.getElementById("personTitle").textContent = profile.title;
+document.getElementById("personDescription").textContent = profile.description;
+
+const whatsapp = document.getElementById("whatsappLink");
+whatsapp.href = `https://wa.me/${profile.whatsapp}`;
+whatsapp.addEventListener("click", () => {});
+
+function configureLink(id, value, prefix) {
+  const element = document.getElementById(id);
+  if (value) {
+    element.href = prefix + value;
+  } else {
+    element.href = "#";
+    element.addEventListener("click", event => {
+      event.preventDefault();
+      alert("Bu bağlantıyı eklemek için script.js dosyasındaki ilgili bilgiyi doldurun.");
+    });
+  }
+}
+configureLink("linkedinLink", profile.linkedin, "");
+configureLink("emailLink", profile.email, "mailto:");
+configureLink("phoneLink", profile.phone, "tel:");
+
+document.getElementById("saveContact").addEventListener("click", () => {
+  const vcard = [
+    "BEGIN:VCARD", "VERSION:3.0",
+    `FN:${profile.name}`,
+    `TITLE:${profile.title}`,
+    profile.phone ? `TEL;TYPE=CELL:${profile.phone}` : "",
+    profile.email ? `EMAIL:${profile.email}` : "",
+    `URL:${profile.linkedin}`,
+    "END:VCARD"
+  ].filter(Boolean).join("\r\n");
+  const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "iletisim-kartim.vcf"; a.click();
+  URL.revokeObjectURL(url);
+});

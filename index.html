@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Dijital kartvizit ve iletişim bilgileri">
+  <title>Dijital Kartvizitim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <div class="top-line"><span class="dot"></span> DIGITAL BUSINESS CARD <span class="nfc">NFC</span></div>
+
+    <section class="profile">
+      <!-- Profil fotoğrafı eklemek için images/profile.jpg dosyasını kullanın.
+           Fotoğrafı ekledikten sonra aşağıdaki img satırındaki yorum işaretlerini kaldırın. -->
+    <div class="avatar" id="avatar">
+  <img src="images/profile.jpg" alt="Profil fotoğrafı">
+</div>
+      <p class="eyebrow">MERHABA, BEN</p>
+      <h1 id="personName">Ad Soyad</h1>
+      <p class="role" id="personTitle">IT Specialist</p>
+      <p class="tagline" id="personDescription">Teknoloji · Bilgi Güvenliği · Dijital Çözümler</p>
+    </section>
+
+    <section class="actions" aria-label="İletişim bağlantıları">
+      <a class="action whatsapp" id="whatsappLink" target="_blank" rel="noopener">
+        <span class="action-icon">◉</span><span><strong>WhatsApp</strong><small>Hemen mesaj gönder</small></span><span class="arrow">↗</span>
+      </a>
+      <a class="action linkedin" id="linkedinLink" target="_blank" rel="noopener">
+        <span class="action-icon linkedin-mark">in</span><span><strong>LinkedIn</strong><small>Profesyonel profilim</small></span><span class="arrow">↗</span>
+      </a>
+      <a class="action secondary" id="emailLink">
+        <span class="action-icon">✉</span><span><strong>E-posta</strong><small>Benimle e-posta üzerinden iletişime geç</small></span><span class="arrow">↗</span>
+      </a>
+      <a class="action secondary" id="phoneLink">
+        <span class="action-icon">⌕</span><span><strong>Telefon</strong><small>Beni telefonla ara</small></span><span class="arrow">↗</span>
+      </a>
+      <button class="action secondary save-contact" id="saveContact">
+        <span class="action-icon">＋</span><span><strong>Rehbere Kaydet</strong><small>İletişim bilgilerimi kaydet</small></span><span class="arrow">↓</span>
+      </button>
+    </section>
+
+    <footer><span>Tek dokunuşla iletişim</span><span class="footer-mark">● ● ●</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
