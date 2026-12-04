@@ -3,14 +3,14 @@
   WhatsApp numarasi ulke koduyla, + veya bosluk olmadan yazilmalidir.
 */
 const profile = {
-  name: "Ad Soyad",
+  name: "Musa Soydaş",
   initials: "AD",
-  title: "IT Specialist",
-  description: "Teknoloji · Bilgi Güvenliği · Dijital Çözümler",
-  whatsapp: "905516516161",
+  title: "IT LEAD ",
+  description: "Network , Sunucu , Ağ Güvenliği",
+  whatsapp: "905416516189",
   linkedin: "", // LinkedIn profil adresinizi buraya yazin.
-  email: "",    // E-posta adresinizi buraya yazin.
-  phone: ""     // Telefon numaranizi buraya yazin.
+  email: "musasoydasebyu@gmail.com",    // E-posta adresinizi buraya yazin.
+  phone: "+90 541 651 6189"     // Telefon numaranizi buraya yazin.
 };
 
 document.title = `${profile.name} | Dijital Kartvizit`;
