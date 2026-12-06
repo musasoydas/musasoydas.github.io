@@ -4,54 +4,65 @@
 */
 const profile = {
   name: "Musa Soydaş",
-  initials: "AD",
-  title: "IT LEAD ",
+  title: "IT LEAD",
   description: "Network , Sunucu , Ağ Güvenliği",
   whatsapp: "905416516189",
+  whatsappMessage: "Merhaba Musa Bey, dijital kartvizitiniz üzerinden ulaşıyorum.", // İstemezseniz boş bırakın ""
   linkedin: "", // LinkedIn profil adresinizi buraya yazin.
-  email: "musasoydasebyu@gmail.com",    // E-posta adresinizi buraya yazin.
-  phone: "+90 541 651 6189"     // Telefon numaranizi buraya yazin.
+  email: "musasoydasebyu@gmail.com",
+  phone: "+90 541 651 6189"
 };
 
 document.title = `${profile.name} | Dijital Kartvizit`;
 document.getElementById("personName").textContent = profile.name;
-document.getElementById("initials").textContent = profile.initials;
-document.getElementById("personTitle").textContent = profile.title;
+document.getElementById("personTitle").textContent = profile.title.trim();
 document.getElementById("personDescription").textContent = profile.description;
 
 const whatsapp = document.getElementById("whatsappLink");
-whatsapp.href = `https://wa.me/${profile.whatsapp}`;
-whatsapp.addEventListener("click", () => {});
+if (whatsapp && profile.whatsapp) {
+  const cleanPhone = profile.whatsapp.replace(/\D/g, "");
+  const encodedText = profile.whatsappMessage
+    ? `?text=${encodeURIComponent(profile.whatsappMessage)}`
+    : "";
+  whatsapp.href = `https://wa.me/${cleanPhone}${encodedText}`;
+}
 
 function configureLink(id, value, prefix) {
   const element = document.getElementById(id);
+  if (!element) return;
+
   if (value) {
     element.href = prefix + value;
   } else {
     element.href = "#";
-    element.addEventListener("click", event => {
+    element.addEventListener("click", (event) => {
       event.preventDefault();
       alert("Bu bağlantıyı eklemek için script.js dosyasındaki ilgili bilgiyi doldurun.");
     });
   }
 }
+
 configureLink("linkedinLink", profile.linkedin, "");
 configureLink("emailLink", profile.email, "mailto:");
 configureLink("phoneLink", profile.phone, "tel:");
 
 document.getElementById("saveContact").addEventListener("click", () => {
   const vcard = [
-    "BEGIN:VCARD", "VERSION:3.0",
+    "BEGIN:VCARD",
+    "VERSION:3.0",
     `FN:${profile.name}`,
-    `TITLE:${profile.title}`,
+    `TITLE:${profile.title.trim()}`,
     profile.phone ? `TEL;TYPE=CELL:${profile.phone}` : "",
     profile.email ? `EMAIL:${profile.email}` : "",
-    `URL:${profile.linkedin}`,
+    profile.linkedin ? `URL:${profile.linkedin}` : "",
     "END:VCARD"
   ].filter(Boolean).join("\r\n");
+
   const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = url; a.download = "iletisim-kartim.vcf"; a.click();
+  a.href = url;
+  a.download = "iletisim-kartim.vcf";
+  a.click();
   URL.revokeObjectURL(url);
 });
