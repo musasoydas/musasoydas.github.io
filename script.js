@@ -3,6 +3,8 @@
   WhatsApp numarasi ulke koduyla, + veya bosluk olmadan yazilmalidir.
 */
 const profile = {
+  firstName: "Musa",
+  lastName: "Soydaş",
   name: "Musa Soydaş",
   title: "IT LEAD",
   description: "Network , Sunucu , Ağ Güvenliği",
@@ -62,13 +64,16 @@ if (emailElement && profile.email) {
 }
 
 document.getElementById("saveContact").addEventListener("click", () => {
+  const fullName = `${profile.firstName} ${profile.lastName}`.trim();
   const vcard = [
     "BEGIN:VCARD",
     "VERSION:3.0",
-    `FN:${profile.name}`,
-    `TITLE:${profile.title.trim()}`,
-    profile.phone ? `TEL;TYPE=CELL:${profile.phone}` : "",
-    profile.email ? `EMAIL:${profile.email}` : "",
+    `N:${profile.lastName};${profile.firstName};;;`,
+    `FN:${fullName}`,
+    profile.title ? `ORG:${profile.title.trim()}` : "",
+    profile.title ? `TITLE:${profile.title.trim()}` : "",
+    profile.phone ? `TEL;TYPE=CELL,VOICE:${profile.phone.replace(/\s+/g, "")}` : "",
+    profile.email ? `EMAIL;TYPE=PREF,INTERNET:${profile.email}` : "",
     profile.linkedin ? `URL:${profile.linkedin}` : "",
     "END:VCARD"
   ].filter(Boolean).join("\r\n");
@@ -77,7 +82,9 @@ document.getElementById("saveContact").addEventListener("click", () => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "iletisim-kartim.vcf";
+  a.download = "Musa-Soydas.vcf";
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(url);
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
