@@ -22,11 +22,11 @@ document.getElementById("personDescription").textContent = profile.description;
 
 const whatsapp = document.getElementById("whatsappLink");
 if (whatsapp && profile.whatsapp) {
-  const cleanPhone = profile.whatsapp.replace(/\D/g, "");
+  const cleanWaPhone = profile.whatsapp.replace(/\D/g, "");
   const encodedText = profile.whatsappMessage
     ? `?text=${encodeURIComponent(profile.whatsappMessage)}`
     : "";
-  whatsapp.href = `https://wa.me/${cleanPhone}${encodedText}`;
+  whatsapp.href = `https://wa.me/${cleanWaPhone}${encodedText}`;
 }
 
 function configureLink(id, value, prefix) {
@@ -45,7 +45,12 @@ function configureLink(id, value, prefix) {
 }
 
 configureLink("linkedinLink", profile.linkedin, "");
-configureLink("phoneLink", profile.phone, "tel:");
+
+const phoneElement = document.getElementById("phoneLink");
+if (phoneElement && profile.phone) {
+  const cleanTel = profile.phone.replace(/[^\d+]/g, "");
+  phoneElement.href = `tel:${cleanTel}`;
+}
 
 const emailElement = document.getElementById("emailLink");
 if (emailElement && profile.email) {
