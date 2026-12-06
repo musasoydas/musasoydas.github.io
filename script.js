@@ -7,9 +7,11 @@ const profile = {
   title: "IT LEAD",
   description: "Network , Sunucu , Ağ Güvenliği",
   whatsapp: "905416516189",
-  whatsappMessage: "Merhaba Musa Bey, dijital kartvizitiniz üzerinden ulaşıyorum.", // İstemezseniz boş bırakın ""
+  whatsappMessage: "Merhaba Musa Bey, dijital kartvizitiniz üzerinden ulaşıyorum.",
   linkedin: "", // LinkedIn profil adresinizi buraya yazin.
   email: "musasoydasebyu@gmail.com",
+  emailSubject: "Dijital Kartvizit Üzerinden İletişim",
+  emailBody: "Merhaba Musa Bey,\n\n",
   phone: "+90 541 651 6189"
 };
 
@@ -43,8 +45,16 @@ function configureLink(id, value, prefix) {
 }
 
 configureLink("linkedinLink", profile.linkedin, "");
-configureLink("emailLink", profile.email, "mailto:");
 configureLink("phoneLink", profile.phone, "tel:");
+
+const emailElement = document.getElementById("emailLink");
+if (emailElement && profile.email) {
+  const params = new URLSearchParams();
+  if (profile.emailSubject) params.set("subject", profile.emailSubject);
+  if (profile.emailBody) params.set("body", profile.emailBody);
+  const queryString = params.toString();
+  emailElement.href = `mailto:${profile.email}${queryString ? `?${queryString}` : ""}`;
+}
 
 document.getElementById("saveContact").addEventListener("click", () => {
   const vcard = [
